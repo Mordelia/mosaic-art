@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: CLI smoke test
+        run: |
+          python -c "from PIL import Image; import numpy as np; Image.fromarray((np.random.default_rng(0).random((120,160,3))*255).astype('uint8')).save('in.png')"
+          mosaic-art voronoi in.png out.png out.svg --adaptive 0.5 --seed 1
+          mosaic-art triangles in.png out.jpg --size 12 --aa 2
