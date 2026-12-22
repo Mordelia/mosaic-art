@@ -20,7 +20,7 @@ The images are 640 × 640; `python3 docs/make_gallery.py` rebuilds them.
 
 ## Install
 
-Python 3.9 or later.
+Python 3.10 or later.
 
 ```sh
 pip install .            # or: pip install -e . while working on it
@@ -170,7 +170,7 @@ python3 -m unittest discover -s tests
 41 tests: geometry, exact cover of every tiling (each pixel in exactly one
 cell, areas summing to the image), Voronoi against brute force including very
 uneven densities and ties, colours, rendering, and the command line. CI runs
-them on Python 3.9, 3.11 and 3.13 (`.github/workflows/ci.yml`).
+them on Python 3.10, 3.12 and 3.14 (`.github/workflows/ci.yml`).
 
 ## Layout
 

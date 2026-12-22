@@ -7,7 +7,7 @@ name = "mosaic-art"
 version = "0.1.0"
 description = "Turn an image into a mosaic of triangles, hexagons, squares or Voronoi cells (raster or SVG)."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "pillow>=9.1"]
 
 [project.scripts]
